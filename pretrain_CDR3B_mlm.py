@@ -81,9 +81,9 @@ class NucleotideMLMDataset(Dataset):
 # ============================================================
 # Build the MLM model
 # ============================================================
-def build_longformer_mlm(cfg):
+def Need ESM(cfg):
     m = cfg["model"]
-    lcfg = LongformerConfig(
+    lcfg = Need ESMConfig(
         attention_window             = m["attention_window"],
         vocab_size                   = m["vocab_size"],
         max_position_embeddings      = m["max_position_embeddings"],
@@ -99,7 +99,7 @@ def build_longformer_mlm(cfg):
         hidden_dropout_prob          = m["dropout"],
         attention_probs_dropout_prob = m["dropout"],
     )
-    return LongformerForMaskedLM(lcfg)
+    return Need ESM (lcfg)
 
 
 # ============================================================
@@ -277,20 +277,17 @@ def main(args):
 
     if not args.debugging:
         wandb.init(
-            name=args.run_name or "longformer_mlm",
+            name=args.run_name or "Need ESM",
             entity=args.wandb_team    or cfg["wandb"]["team"],
             project=args.wandb_project or cfg["wandb"]["project"],
             dir=args.wandb_dir         or cfg["wandb"]["dir"],
             config=cfg,
         )
 
-    # --- Data ---
-    with open(args.train_dir, "rb") as f:
-        train_seqs = pickle.load(f)
-    val_seqs = None
-    if args.val_dir:
-        with open(args.val_dir, "rb") as f:
-            val_seqs = pickle.load(f)
+    # --- Data --- laoder - csv?
+
+
+    
 
     if args.debugging:
         from itertools import islice
@@ -308,9 +305,8 @@ def main(args):
                               shuffle=False, num_workers=cfg["train"]["num_workers"],
                               pin_memory=True) if val_ds is not None else None
 
-    # --- Model / optim / scheduler ---
-    model = build_longformer_mlm(cfg).to(DEVICE)
-    print(f"Longformer MLM params: {sum(p.numel() for p in model.parameters()):,}")
+    # --- Model / optim / scheduler --- replace with ESM
+   
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -327,7 +323,7 @@ def main(args):
     # --- Save paths ---
     save_dir = args.save_dir or cfg["dir"]["save_dir"]
     os.makedirs(save_dir, exist_ok=True)
-    save_path = os.path.join(save_dir, f"longformer_mlm_{args.run_name}.pt")
+    save_path = os.path.join(save_dir, f"ESM input here
     log_path  = os.path.join(save_dir, f"{args.run_name}_mlm_diagnostics.txt")
 
     # --- Train ---
@@ -394,7 +390,7 @@ if __name__ == "__main__":
     p.add_argument("--train_dir",  required=True, help="Pickle dict OR list of sequences for MLM train")
     p.add_argument("--val_dir",    required=False, help="Same shape for MLM val")
     p.add_argument("--save_dir",   default=None)
-    p.add_argument("--run_name",   default="longformer_mlm")
+    p.add_argument("--run_name",   default="Need ESM
     p.add_argument("--seed",       default=22, type=int)
     p.add_argument("--debugging",  action="store_true")
     p.add_argument("--wandb_project", default=None)
