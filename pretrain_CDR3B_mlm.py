@@ -149,13 +149,13 @@ def run_train(model, dataloader, optimizer, scheduler, cfg, path=None, epoch=Non
 
         # --- HF conventions ---
         attention_mask        = (~src_key_padding_mask).long()   # 1 = attend
-        global_attention_mask = torch.zeros_like(attention_mask)
-        global_attention_mask[:, 0] = 1                           # global on BOS
+        attention_mask = torch.zeros_like(attention_mask)
+        attention_mask[:, 0] = 1                           # attention on BOS
 
         out = (
             input_ids=masked_tokens,
             attention_mask=attention_mask,
-            global_attention_mask=global_attention_mask,
+            attention_mask=attention_mask,
             labels=mlm_labels,                                    # -100 positions ignored
         )
         out.loss.backward()
@@ -196,13 +196,13 @@ def run_val(model, dataloader, cfg):
             ignore_index=IGNORE_INDEX,
         )
         attention_mask        = (~src_key_padding_mask).long()
-        global_attention_mask = torch.zeros_like(attention_mask)
-        global_attention_mask[:, 0] = 1
+        attention_mask = torch.zeros_like(attention_mask)
+        attention_mask[:, 0] = 1
 
         out = model(
             input_ids=masked_tokens,
             attention_mask=attention_mask,
-            global_attention_mask=global_attention_mask,
+            attention_mask=attention_mask,
             labels=mlm_labels,
         )
         total_loss += out.loss.item()
