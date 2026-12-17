@@ -10,7 +10,6 @@ import wandb       # Experiment tracking (loss curves, metrics, hyperparams)
 from torch.utils.data import Dataset, DataLoader  # Custom dataset loading pipeline
 
 from transformers import EsmForMaskedLM
-model = EsmForMaskedLM("facebook/esm2_t12_35M_UR50D")
 
 from data.dataloader import apply_mlm_mask_gpu   # reuse the exact masker you already use
 
@@ -81,9 +80,9 @@ class NucleotideMLMDataset(Dataset):
 # ============================================================
 # Build the MLM model
 # ============================================================
-def Need ESM(cfg):
+def build_encoder_mlm(cfg):
     m = cfg["model"]
-    lcfg = Need ESMConfig(
+    lcfg = ESMConfig(
         attention_window             = m["attention_window"],
         vocab_size                   = m["vocab_size"],
         max_position_embeddings      = m["max_position_embeddings"],
@@ -96,10 +95,11 @@ def Need ESM(cfg):
         pad_token_id                 = PAD_TOKEN_ID,
         bos_token_id                 = BOS_TOKEN_ID,
         eos_token_id                 = EOS_TOKEN_ID,
+        mask_token_id                = MASK_TOKEN_ID,
         hidden_dropout_prob          = m["dropout"],
         attention_probs_dropout_prob = m["dropout"],
     )
-    return Need ESM (lcfg)
+    return ESMForMaskedLM(config)
 
 
 # ============================================================
@@ -152,14 +152,14 @@ def run_train(model, dataloader, optimizer, scheduler, cfg, path=None, epoch=Non
         global_attention_mask = torch.zeros_like(attention_mask)
         global_attention_mask[:, 0] = 1                           # global on BOS
 
-        out = model(
+        out = (
             input_ids=masked_tokens,
             attention_mask=attention_mask,
             global_attention_mask=global_attention_mask,
             labels=mlm_labels,                                    # -100 positions ignored
         )
         out.loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(.parameters(), 1.0)
         optimizer.step()
         if scheduler is not None:
             scheduler.step()
