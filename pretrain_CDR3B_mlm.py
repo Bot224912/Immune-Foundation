@@ -149,8 +149,7 @@ def run_train(model, dataloader, optimizer, scheduler, cfg, path=None, epoch=Non
 
         # --- HF conventions ---
         attention_mask        = (~src_key_padding_mask).long()   # 1 = attend
-        attention_mask = torch.zeros_like(attention_mask)
-        attention_mask[:, 0] = 1                           # attention on BOS
+        
 
         out = model(
             input_ids=masked_tokens,
