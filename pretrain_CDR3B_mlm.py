@@ -103,7 +103,7 @@ def build_encoder_mlm(cfg):
 
 
 # ============================================================
-# Diagnostics — same shape as your old log
+# Diagnostics — same shape as your old log - works for new encoder layout
 # ============================================================
 def log_param_diagnostics(model, f):
     f.write(f"{'Parameter':<60} {'Shape':<20} {'Param Norm':>12} "
@@ -120,7 +120,7 @@ def log_param_diagnostics(model, f):
 
 
 # ============================================================
-# Train / eval loops — mirror your previous MLM loop
+# Train / eval loops — mirror your previous MLM loop - 
 # ============================================================
 def run_train(model, dataloader, optimizer, scheduler, cfg, path=None, epoch=None):
     model.train()
