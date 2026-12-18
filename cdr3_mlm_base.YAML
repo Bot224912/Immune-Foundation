@@ -1,1 +1,32 @@
+# configs/cdr3b_mlm_base.yaml
+# CDR3B masked language model pretraining — reference run
 
+model:
+  vocab_size: 25                   # PAD + 20 AA + UNK + BOS + EOS + MASK — must equal len(VOCAB)
+  max_seq_len: 126                 # your adjusted value
+  max_position_embeddings: 128     # must be >= max_seq_len
+  d_model: 128
+  num_layers: 4
+  nhead: 4
+  dim_feedforward: 512
+  dropout: 0.1
+
+mlm:
+  mask_prob: 0.15                  # read by run_train / run_val as cfg["mlm"]["mask_prob"]
+  mask_ignore_token_ids: [0, 2, 3] # PAD, BOS, EOS — MASK id is added automatically in code
+
+training:
+  batch_size: 64
+  epochs: 10
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_steps: 500
+  seed: 42
+  val_fraction: 0.05
+
+data:
+  compiled_sequences: compiled_cdr3b_sequences.csv
+
+output:
+  checkpoint_dir: checkpoints/cdr3b_mlm_base
+  log_dir: logs/cdr3b_mlm_base
