@@ -7,7 +7,7 @@ model:
   max_position_embeddings: 128     # must be >= max_seq_len
   d_model: 128                     # Max Seq len + BOS and EOS token
   num_layers: 12                   # same as BERT
-  nhead: 2                         # keep at 2 for small 35M perameter model
+  nhead: 2                         # keep at 2 for small 35M perameter model, specifically 64 dimensions per head as per BERT
   dim_feedforward: 512             # 4x d_model
   dropout: 0.1                     # BERT uses 0.1 dropout
 
