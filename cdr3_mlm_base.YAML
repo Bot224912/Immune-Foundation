@@ -25,7 +25,8 @@ training:
   val_fraction: 0.05
 
 data:
-  compiled_sequences: compiled_cdr3b_sequences.csv
+  train_file: cdr3b_fold_1_train.csv
+  test_file: cdr3b_fold_1_test.csv
 
 output:
   checkpoint_dir: checkpoints/cdr3b_mlm_base
