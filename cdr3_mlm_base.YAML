@@ -5,11 +5,11 @@ model:
   vocab_size: 25                   # PAD + 20 AA + UNK + BOS + EOS + MASK — must equal len(VOCAB)
   max_seq_len: 126                 # your adjusted value
   max_position_embeddings: 128     # must be >= max_seq_len
-  d_model: 128
-  num_layers: 4
-  nhead: 4
-  dim_feedforward: 512
-  dropout: 0.1
+  d_model: 128                     # Max Seq len + BOS and EOS token
+  num_layers: 12                   # same as BERT
+  nhead: 2                         # keep at 2 for small 35M perameter model
+  dim_feedforward: 512             # 4x d_model
+  dropout: 0.1                     # BERT uses 0.1 dropout
 
 mlm:
   mask_prob: 0.15                  # read by run_train / run_val as cfg["mlm"]["mask_prob"]
